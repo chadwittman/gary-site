@@ -1,0 +1,16 @@
+{
+  "name": "gary",
+  "version": "1.0.0",
+  "description": "Gary — a patient AI helper for everyone",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.55.0",
+    "canvas": "^3.2.3",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GARY — Ask anything. Out loud.</title>
+<meta name="description" content="A patient helper for anyone who finds the internet a bit much. Talk, type, or ask — GARY explains it simply. No jargon, no judgment.">
+<meta name="theme-color" content="#F4EEE3">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<!-- OpenGraph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="GARY — Ask anything. Out loud.">
+<meta property="og:description" content="A patient helper for anyone who finds the internet a bit much. Talk, type, or ask — GARY explains it simply. No jargon, no judgment, nothing you could ever break.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GARY — Ask anything. Out loud.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GARY — Ask anything. Out loud.">
+<meta name="twitter:description" content="A patient helper for anyone who finds the internet a bit much. No jargon, no judgment, nothing you could ever break.">
+<meta name="twitter:image" content="/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  font-size: 19px; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  background: #EDE5D6;
+  color: #2A2620;
+}
+input, button { font-family: inherit; }
+button { cursor: pointer; }
+
+/* ── Shell ── */
+.shell {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #F4EEE3;
+  min-height: 100dvh;
+  box-shadow: 0 0 0 1px rgba(40,30,20,.07), 0 8px 48px rgba(40,30,20,.12);
+}
+
+/* ── Sticky header ── */
+.hdr {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px;
+  background: rgba(244,238,227,.90);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(230,220,204,.6);
+}
+.hdr-left { display: flex; align-items: center; gap: 8px; }
+.hdr-dot { width: 10px; height: 10px; border-radius: 50%; background: #2E6B4E; }
+.hdr-name { font-family: 'Newsreader', serif; font-size: 1.3em; font-weight: 600; letter-spacing: -.01em; }
+.try-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #2E6B4E; color: #fff; border-radius: 999px;
+  padding: 8px 16px; font-size: .85em; font-weight: 700;
+  text-decoration: none;
+}
+.try-link:hover { background: #245E44; }
+
+/* ── Sections ── */
+.section { padding: 36px 22px; }
+.section + .section { padding-top: 0; }
+
+/* ── Hero ── */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .72em; font-weight: 700; letter-spacing: .13em; text-transform: uppercase;
+  border-radius: 999px; padding: 7px 14px;
+}
+.badge-green { color: #2E6B4E; background: #E6EFE6; }
+.badge-amber { color: #B45B2A; background: #F6E2D0; }
+
+h1 {
+  font-family: 'Newsreader', serif; font-weight: 500; font-size: 2.3em;
+  line-height: 1.12; letter-spacing: -.015em; color: #2A2620;
+  margin: 18px 0 0; text-wrap: balance;
+}
+.hero-sub {
+  font-size: 1.05em; line-height: 1.55; color: #5C5347;
+  margin: 16px 0 0; max-width: 36ch;
+}
+.cta-row { display: flex; flex-direction: column; gap: 10px; margin-top: 26px; }
+.btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 60px; border: none; border-radius: 16px;
+  background: #2E6B4E; color: #fff;
+  font-size: 1.05em; font-weight: 700;
+  text-decoration: none;
+}
+.btn-primary:hover { background: #245E44; }
+.btn-secondary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 54px; border: 1.5px solid #D6C9B6; border-radius: 16px;
+  background: transparent; color: #5C5347;
+  font-size: .95em; font-weight: 600;
+  text-decoration: none;
+}
+.btn-secondary:hover { background: #EDE5D6; }
+
+/* ── Demo conversation card ── */
+.demo-card {
+  background: #fff; border: 1px solid #ECE3D4; border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(40,30,20,.07), 0 2px 6px rgba(40,30,20,.04);
+  overflow: hidden; margin-top: 4px;
+}
+.demo-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 18px; border-bottom: 1px solid #F0E8DC;
+}
+.demo-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #2E6B4E;
+  animation: dotPulse 1.8s ease-in-out infinite;
+}
+@keyframes dotPulse { 0%,100%{opacity:.4} 50%{opacity:1} }
+.demo-name { font-weight: 600; font-size: .92em; }
+.demo-status { font-size: .76em; color: #9A8F7E; }
+
+.demo-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+
+.demo-q {
+  align-self: flex-end;
+  background: #2A2620; color: #F4EEE3;
+  border-radius: 16px 16px 4px 16px;
+  padding: 11px 14px;
+  font-family: 'Newsreader', serif; font-size: 1.06em; line-height: 1.4;
+  max-width: 85%;
+  opacity: 0; transform: translateY(6px);
+  animation: fadeUp .45s ease forwards;
+}
+.demo-a1 {
+  background: #E9F1E9; border: 1px solid #D6E4D6; color: #1E3328;
+  border-radius: 16px 16px 16px 4px;
+  padding: 11px 14px;
+  font-family: 'Newsreader', serif; font-size: 1.06em; line-height: 1.4;
+  max-width: 90%;
+  opacity: 0; transform: translateY(6px);
+  animation: fadeUp .45s ease forwards .6s;
+}
+.demo-a2 {
+  background: #F4EFE6; border: 1px solid #EBE2D2; color: #43392E;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-family: 'Newsreader', serif; font-size: .98em; line-height: 1.45;
+  max-width: 90%;
+  opacity: 0; transform: translateY(6px);
+  animation: fadeUp .45s ease forwards 1.1s;
+}
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Tab-style demo switcher */
+.demo-tabs { display: flex; gap: 8px; margin: 18px 0 4px; flex-wrap: wrap; }
+.demo-tab {
+  border: 1.5px solid #E6DCCC; background: #FBF7EF; color: #6B5E4E;
+  border-radius: 999px; padding: 7px 14px; font-size: .8em; font-weight: 600;
+}
+.demo-tab.on { background: #2A2620; color: #F4EEE3; border-color: #2A2620; }
+
+/* ── Divider ── */
+.divider { height: 1px; background: #E9DFCF; margin: 0 22px; }
+
+/* ── How it works ── */
+.steps { display: flex; flex-direction: column; gap: 0; margin-top: 22px; }
+.step { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid #E9DFCF; }
+.step:last-child { border-bottom: none; }
+.step-num {
+  flex: none; width: 38px; height: 38px; border-radius: 50%;
+  background: #E6EFE6; color: #2E6B4E;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Newsreader', serif; font-size: 1.15em; font-weight: 600;
+  margin-top: 2px;
+}
+.step-title { font-size: 1.05em; font-weight: 700; color: #2A2620; margin: 0 0 4px; }
+.step-body { font-size: .95em; line-height: 1.5; color: #6B5E4E; margin: 0; }
+
+/* ── Scam shield ── */
+.scam-card {
+  background: #FBF1E8; border: 1px solid #EFD9C4;
+  border-radius: 24px; padding: 24px 20px;
+  margin-top: 4px;
+}
+.scam-h2 {
+  font-family: 'Newsreader', serif; font-weight: 500; font-size: 1.62em;
+  line-height: 1.18; color: #2A2620; margin: 14px 0 8px; letter-spacing: -.01em;
+}
+.scam-sub { font-size: .95em; line-height: 1.5; color: #6B5E4E; margin: 0 0 18px; }
+.fake-sms {
+  background: #fff; border: 1px solid #EAE0D2;
+  border-radius: 16px; padding: 14px 16px;
+}
+.sms-label {
+  font-size: .72em; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  color: #A89A86; margin: 0 0 9px;
+}
+.sms-bubble {
+  background: #F1ECE3; border-radius: 12px 12px 12px 4px;
+  padding: 12px 14px; font-size: .95em; line-height: 1.45; color: #3A332A;
+}
+.scam-verdict {
+  margin-top: 14px; background: #fff; border: 1px solid #EAE0D2;
+  border-radius: 16px; padding: 14px 16px;
+}
+.verdict-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .78em; font-weight: 700; background: #FBE3DD; color: #8B2020;
+  border-radius: 999px; padding: 6px 12px;
+}
+.verdict-lead {
+  background: #E9F1E9; border: 1px solid #D6E4D6; border-radius: 14px;
+  padding: 12px 14px;
+  font-family: 'Newsreader', serif; font-size: 1.08em; line-height: 1.42; color: #1E3328;
+  margin: 12px 0 8px;
+}
+.verdict-rest {
+  font-family: 'Newsreader', serif; font-size: .96em; line-height: 1.5; color: #5C5347;
+}
+
+/* ── Values ── */
+.values-h2 {
+  font-family: 'Newsreader', serif; font-weight: 500; font-size: 1.68em;
+  line-height: 1.16; color: #2A2620; margin: 0 0 4px; letter-spacing: -.01em;
+}
+.values-sub { font-size: .95em; color: #6B5E4E; margin: 0 0 20px; }
+.value-row { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #E9DFCF; }
+.value-row:last-child { border-bottom: none; }
+.value-num {
+  flex: none; font-family: 'Newsreader', serif; font-size: 1.45em;
+  font-weight: 500; color: #2E6B4E; line-height: 1; width: 38px; padding-top: 2px;
+}
+.value-title { font-size: 1.05em; font-weight: 700; color: #2A2620; margin: 0 0 3px; }
+.value-body { font-size: .93em; line-height: 1.5; color: #6B5E4E; margin: 0; }
+
+/* ── Final CTA ── */
+.final-cta {
+  background: #2A2620; border-radius: 24px;
+  padding: 30px 22px 28px; text-align: center;
+  margin-top: 4px;
+}
+.final-h2 {
+  font-family: 'Newsreader', serif; font-weight: 500; font-size: 1.65em;
+  line-height: 1.18; color: #F8F3E9; margin: 0; letter-spacing: -.01em;
+}
+.final-sub { font-size: .96em; line-height: 1.5; color: #C7BCAB; margin: 12px 0 22px; }
+.btn-cta-big {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 62px; border: none; border-radius: 16px;
+  background: #57B07F; color: #0E2419;
+  font-size: 1.05em; font-weight: 700;
+  text-decoration: none; margin-bottom: 10px;
+}
+.btn-cta-big:hover { background: #4A9A6E; }
+.btn-cta-setup {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: 54px; border: 1.5px solid #4A443B; border-radius: 16px;
+  background: transparent; color: #C7BCAB;
+  font-size: .95em; font-weight: 600;
+  text-decoration: none;
+}
+.btn-cta-setup:hover { background: #38332B; }
+
+/* ── Footer ── */
+.footer { text-align: center; padding: 28px 22px 40px; }
+.footer p { font-size: .82em; color: #9A8F7E; margin: 0 0 4px; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Sticky header -->
+  <div class="hdr">
+    <div class="hdr-left">
+      <span class="hdr-dot"></span>
+      <span class="hdr-name" style="letter-spacing:0.1em;">GARY</span>
+    </div>
+    <a href="#waitlist" class="try-link">Get early access</a>
+  </div>
+
+  <!-- Hero -->
+  <div class="section">
+    <span class="badge badge-green">Meet GARY</span>
+    <h1>Ask anything. Out loud. GARY explains it simply.</h1>
+    <p class="hero-sub">A patient helper for anyone who finds the internet — and all this "AI" — a bit much. Talk to GARY like you'd ask a thoughtful nephew. No jargon, no judgment, nothing you could ever break.</p>
+
+    <div class="cta-row">
+      <a href="#waitlist" class="btn-primary">Get early access</a>
+    </div>
+  </div>
+
+  <!-- Demo conversation -->
+  <div class="section" style="padding-top:0;">
+    <p style="font-size:.78em;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#9A8F7E;margin:0 0 10px;">See GARY in action</p>
+
+    <div class="demo-tabs">
+      <button class="demo-tab on" onclick="showDemo('dinner', this)">Dinner recipe</button>
+      <button class="demo-tab" onclick="showDemo('birthday', this)">Birthday note</button>
+      <button class="demo-tab" onclick="showDemo('videocall', this)">Video call</button>
+    </div>
+
+    <div class="demo-card" id="demo-card">
+      <div class="demo-header">
+        <span class="demo-dot"></span>
+        <span class="demo-name">GARY</span>
+        <span class="demo-status">ready to help</span>
+      </div>
+      <div class="demo-body" id="demo-body">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <p style="text-align:center;font-family:'Newsreader',serif;font-style:italic;font-size:1.05em;color:#2E6B4E;margin:18px 0 0;">You genuinely can't mess this up.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- How it works -->
+  <div class="section">
+    <span class="badge badge-green">How it works</span>
+    <h1 style="font-size:1.72em;margin-top:14px;">Three steps. That's it.</h1>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <p class="step-title">Tap the big green circle and talk</p>
+          <p class="step-body">Or type if you prefer — either way works. Ask anything, even if you're not sure how to say it. GARY understands rambling, half-finished questions.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <p class="step-title">GARY answers in plain English</p>
+          <p class="step-body">No jargon, no long essays. Short pieces you can actually follow. If something's unclear, just ask him to say it differently — he's happy to try again.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <p class="step-title">Tap "Read it to me" if you'd like</p>
+          <p class="step-body">GARY will read the answer out loud, at a comfortable pace. You can also make the text bigger with the A+ buttons at the top.</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="#waitlist" class="btn-primary" style="margin-top:24px;">Get early access</a>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Scam shield -->
+  <div class="section">
+    <span class="badge badge-amber">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="#B45B2A" stroke="none"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg>
+      Scam Shield
+    </span>
+
+    <h1 class="scam-h2" style="margin-top:14px;">Worried it's a scam? Ask GARY first.</h1>
+    <p class="scam-sub">Older adults lose billions to scams every year — fake package fees, IRS threats, tech-support calls. GARY will tell you in plain words whether something is safe and exactly what to do.</p>
+
+    <div class="scam-card">
+      <p style="font-size:.78em;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#9A8F7E;margin:0 0 12px;">A real example</p>
+      <div class="fake-sms">
+        <p class="sms-label">Suspicious text message</p>
+        <div class="sms-bubble">USPS: Your package is on hold due to an unpaid fee of $1.99. Pay now to release it: usps-redeliver.info/pay</div>
+      </div>
+      <div class="scam-verdict">
+        <span class="verdict-badge">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8B2020" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="17" r=".6" fill="#8B2020" stroke="none"/><circle cx="12" cy="12" r="9"/></svg>
+          Looks like a scam
+        </span>
+        <div class="verdict-lead">This one's a scam — please don't tap that link.</div>
+        <p class="verdict-rest">Real delivery services never text you a link to pay a small fee. That web address isn't the real USPS — it's designed to steal your card details.<br><br><strong style="color:#2A2620;">What to do: delete the message.</strong> If you're expecting a package, open the company's own app instead.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Values -->
+  <div class="section">
+    <p class="values-sub" style="margin-top:4px;font-size:1em;color:#5C5347;">GARY is designed specifically for people who feel left behind by technology. Every decision — every word, every button — is made with that in mind.</p>
+    <div style="margin-top:0;">
+      <div class="value-row">
+        <span class="value-num">01</span>
+        <div>
+          <p class="value-title">Talk, don't type.</p>
+          <p class="value-body">Tap the mic and just ask. GARY understands rambling, half-finished, typo-filled questions — and reads every answer back aloud.</p>
+        </div>
+      </div>
+      <div class="value-row">
+        <span class="value-num">02</span>
+        <div>
+          <p class="value-title">Plain words, always.</p>
+          <p class="value-body">No "prompts," no "AI assistant," no jargon. GARY explains things the way a kind person would, in short pieces you can actually follow.</p>
+        </div>
+      </div>
+      <div class="value-row">
+        <span class="value-num">03</span>
+        <div>
+          <p class="value-title">You can't break it.</p>
+          <p class="value-body">Every step is undoable and nothing is permanent. GARY never blames you, never sighs, and is happy to repeat himself as many times as you need.</p>
+        </div>
+      </div>
+      <div class="value-row">
+        <span class="value-num">04</span>
+        <div>
+          <p class="value-title">Big text by default.</p>
+          <p class="value-body">One tap to go bigger. And yes, a "Read it to me" button on every answer — because some people prefer to listen.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Waitlist -->
+  <div class="section" id="waitlist">
+    <div class="final-cta">
+      <h2 class="final-h2">Get GARY for someone you love.</h2>
+      <p class="final-sub">GARY is in private testing. Leave your email and we'll reach out to help you get a parent, grandparent, or friend started — gently.</p>
+
+      <form id="waitlist-form" onsubmit="submitWaitlist(event)" style="margin-top:4px;">
+        <input type="email" required id="waitlist-email" placeholder="you@example.com"
+          style="width:100%;height:56px;border-radius:13px;border:1.5px solid #4A443B;background:#38332B;color:#F8F3E9;padding:0 18px;font-size:1em;outline:none;font-family:inherit;margin-bottom:10px;">
+        <button type="submit" class="btn-cta-big" style="margin-bottom:0;">Request early access</button>
+      </form>
+
+      <div id="waitlist-thanks" style="display:none;margin-top:18px;background:#38332B;border:1px solid #4A443B;border-radius:13px;padding:18px;">
+        <p style="font-family:'Newsreader',serif;font-size:1.12em;color:#9FD9B6;margin:0;">Thank you — we'll be in touch soon, gently as ever.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>GARY is a concept in testing. Built with patience.</p>
+    <p style="color:#B4A998;">© 2026 GARY</p>
+  </div>
+
+</div><!-- /shell -->
+
+<script>
+const demos = {
+  dinner: {
+    q: "What's a good dinner I can make for four people tonight?",
+    a1: "A roast chicken with potatoes is hard to beat — easy, and everyone's happy.",
+    a2: "You'll need a whole chicken, a few potatoes, olive oil, salt, and half a lemon. Want me to walk you through it step by step?"
+  },
+  birthday: {
+    q: "Can you help me write a birthday message for my friend Dorothy?",
+    a1: "Here's a warm one you can send right now:",
+    a2: "\"Happy birthday, Dorothy! I'm so lucky to have you in my life. I hope today is every bit as lovely as you are.\" — Want it shorter, or more heartfelt? Just say so."
+  },
+  videocall: {
+    q: "How do I make a video call to see my granddaughter?",
+    a1: "I'd love to help you see that face. First — is your phone an iPhone or an Android?",
+    a2: "We'll go one small step at a time, and I'll wait for you at each one. There's no rush at all."
+  }
+};
+
+let currentDemo = 'dinner';
+
+function showDemo(key, btn) {
+  currentDemo = key;
+  document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  renderDemo(key);
+}
+
+function renderDemo(key) {
+  const d = demos[key];
+  const body = document.getElementById('demo-body');
+  // Reset by cloning to restart animations
+  const fresh = body.cloneNode(false);
+  fresh.innerHTML = `
+    <div class="demo-q">${esc(d.q)}</div>
+    <div class="demo-a1">${esc(d.a1)}</div>
+    <div class="demo-a2">${esc(d.a2)}</div>
+  `;
+  body.parentNode.replaceChild(fresh, body);
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+renderDemo('dinner');
+
+function submitWaitlist(e) {
+  e.preventDefault();
+  document.getElementById('waitlist-form').style.display = 'none';
+  document.getElementById('waitlist-thanks').style.display = 'block';
+}
+</script>
+</body>
+</html>
